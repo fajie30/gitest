@@ -1,10 +1,10 @@
-import type { Level, AddSkillFormProps, Skill } from "../types/skill";
+import type { LevelType, AddSkillFormProps, SkillType } from "../types/skill";
 import { useState } from "react";
 
 export default function SkillForm({ onAdd, level }: AddSkillFormProps) {
-  const [inputSkill, setInputSkill] = useState<Skill>({
+  const [inputSkill, setInputSkill] = useState<SkillType>({
     name: "",
-    level: "beginner" as Level,
+    level: "beginner" as LevelType,
   });
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -13,7 +13,7 @@ export default function SkillForm({ onAdd, level }: AddSkillFormProps) {
     if (success) {
       setInputSkill({
         name: "",
-        level: "beginner" as Level,
+        level: "beginner" as LevelType,
       });
     }
   };
@@ -36,7 +36,7 @@ export default function SkillForm({ onAdd, level }: AddSkillFormProps) {
         onChange={(e) =>
           setInputSkill({
             ...inputSkill,
-            level: e.target.value as Level,
+            level: e.target.value as LevelType,
           })
         }
       >

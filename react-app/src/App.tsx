@@ -1,5 +1,5 @@
 import "./App.css";
-import type { Skill } from "./types/skill";
+import type { SkillType } from "./types/skill";
 import SkillComponent from "./components/Skill";
 import { useSkill } from "./hook/useSkill";
 import SkillForm from "./components/SkillForm";
@@ -8,7 +8,7 @@ import UserList from "./components/UserList";
 function App() {
   const skillattributes = useSkill();
 
-  const onAddSkill = (skill: Skill): boolean => {
+  const onAddSkill = (skill: SkillType): boolean => {
     return skillattributes.addNewSkill(skill);
   };
 

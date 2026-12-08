@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { User, State } from "../types/user-type";
+import { type User, type State, UserSchema } from "../types/user-type";
 export const useUser = () => {
   const [state, setState] = useState<State>({ status: "loading" });
 
@@ -10,7 +10,12 @@ export const useUser = () => {
       );
       if (!response.ok) throw new Error(`Request failed: ${response.status}`);
       const users: User[] = await response.json();
-      setState({ status: "success", users });
+      const validateType = UserSchema.array().safeParse(users);
+      if (!validateType.success) {
+        setState({ status: "error", message: "Invalid data format." });
+        return;
+      }
+      setState({ status: "success", users: validateType.data });
     } catch {
       setState({ status: "error", message: "Could not load users." });
     }
