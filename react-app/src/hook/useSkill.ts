@@ -2,29 +2,20 @@ import type { Skill, Level } from "../types/skill";
 import { useEffect, useState } from "react";
 
 export const useSkill = () => {
-  const [inputValue, setInputValue] = useState<string>("");
-
-  const [level, setLevel] = useState<Level[]>([
-    "beginner",
-    "intermediate",
-    "advanced",
-  ]);
   const [selectedLevel, setSelectedLevel] = useState<Level | "all">("all");
-
-  //   const [skills, setSkills] = useState<Skill[]>([
-  //     { name: "JavaScript", level: "beginner" },
-  //     { name: "TypeScript", level: "intermediate" },
-  //     { name: "React", level: "advanced" },
-  //   ]);
+  const level: Level[] = ["beginner", "intermediate", "advanced"];
+  const DEFAULT_SKILLS: Skill[] = [
+    { name: "JavaScript", level: "beginner" },
+    { name: "TypeScript", level: "intermediate" },
+    { name: "React", level: "advanced" },
+  ];
   const [skills, setSkills] = useState<Skill[]>(() => {
-    const savedSkills = localStorage.getItem("skills");
-    return savedSkills
-      ? JSON.parse(savedSkills)
-      : [
-          { name: "JavaScript", level: "beginner" },
-          { name: "TypeScript", level: "intermediate" },
-          { name: "React", level: "advanced" },
-        ];
+    try {
+      const saved = localStorage.getItem("skills");
+      return saved ? JSON.parse(saved) : DEFAULT_SKILLS;
+    } catch {
+      return DEFAULT_SKILLS;
+    }
   });
 
   const name = "fj";
@@ -36,9 +27,6 @@ export const useSkill = () => {
   const filteredSkills = skills.filter(
     (skill) => skill.level === selectedLevel || selectedLevel === "all",
   );
-  const addLevel = (newLevel: Level) => {
-    setLevel([...level, newLevel]);
-  };
 
   const addNewSkill = (newSkill: Skill): boolean => {
     if (!newSkill.name.trim() || !newSkill.level) {
@@ -67,11 +55,8 @@ export const useSkill = () => {
     name,
     skills,
     filteredSkills,
-    addLevel,
     selectedLevel,
     setSelectedLevel,
-    inputValue,
-    setInputValue,
     level,
     addNewSkill,
   };

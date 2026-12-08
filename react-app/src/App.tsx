@@ -3,6 +3,7 @@ import type { Skill } from "./types/skill";
 import SkillComponent from "./components/Skill";
 import { useSkill } from "./hook/useSkill";
 import SkillForm from "./components/SkillForm";
+import UserList from "./components/UserList";
 
 function App() {
   const skillattributes = useSkill();
@@ -47,6 +48,8 @@ function App() {
           <li>No skills found for the selected level.</li>
         )}
       </ul>
+
+      <UserList />
     </main>
   );
 }
