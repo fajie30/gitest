@@ -54,6 +54,10 @@ export const useSkill = () => {
     setSkills([...skills, cleanedSkill]);
     return true;
   };
+  const deleteSkill = (skillName: string) => {
+    setSkills(skills.filter((skill) => skill.name !== skillName));
+  };
+
   return {
     name,
     skills,
@@ -62,5 +66,6 @@ export const useSkill = () => {
     setSelectedLevel,
     level,
     addNewSkill,
+    deleteSkill,
   };
 };
