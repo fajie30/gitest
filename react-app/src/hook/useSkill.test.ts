@@ -25,4 +25,18 @@ test("rejects a duplicate, ignoring case and spaces", () => {
   expect(result.current.skills).toHaveLength(3);
 });
 
-test;
+test("deletes a skill from the list and localStorage", () => {
+  const { result } = renderHook(() => useSkill());
+
+  act(() => {
+    result.current.deleteSkill("React");
+  });
+
+  const names = ["JavaScript", "TypeScript"];
+  expect(result.current.skills.map((skill) => skill.name)).toEqual(names);
+
+  const saved: { name: string }[] = JSON.parse(
+    localStorage.getItem("skills") ?? "[]",
+  );
+  expect(saved.map((skill) => skill.name)).toEqual(names);
+});

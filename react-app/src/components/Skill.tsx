@@ -1,8 +1,16 @@
 import type { SkillType } from "../types/skill";
-export default function Skill({ skill }: { skill: SkillType }) {
+type SkillProps = {
+  skill: SkillType;
+  onDelete: (name: string) => void;
+};
+
+export default function Skill({ skill, onDelete }: SkillProps) {
   return (
     <div>
-      <strong>{skill.name}</strong> - {skill.level}
+      <strong>{skill.name}</strong> - {skill.level}{" "}
+      <button type="button" onClick={() => onDelete(skill.name)}>
+        Delete
+      </button>
     </div>
   );
 }

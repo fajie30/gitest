@@ -41,7 +41,10 @@ function App() {
         {skillattributes.filteredSkills.length > 0 ? (
           skillattributes.filteredSkills.map((skill) => (
             <li key={skill.name}>
-              <SkillComponent skill={skill} />
+              <SkillComponent
+                skill={skill}
+                onDelete={skillattributes.deleteSkill}
+              />
             </li>
           ))
         ) : (
