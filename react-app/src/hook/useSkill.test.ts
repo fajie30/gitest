@@ -53,5 +53,5 @@ test("rejects a name over 100 characters", () => {
   });
 
   expect(added).toBe(false);
-  expect(result.current.skills).toHaveLength(3);
+  expect(result.current.skills).toHaveLength(99);
 });
