@@ -40,3 +40,18 @@ test("deletes a skill from the list and localStorage", () => {
   );
   expect(saved.map((skill) => skill.name)).toEqual(names);
 });
+
+test("rejects a name over 100 characters", () => {
+  const { result } = renderHook(() => useSkill());
+
+  let added = true;
+  act(() => {
+    added = result.current.addNewSkill({
+      name: "a".repeat(101),
+      level: "beginner",
+    });
+  });
+
+  expect(added).toBe(false);
+  expect(result.current.skills).toHaveLength(3);
+});
