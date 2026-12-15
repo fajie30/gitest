@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  merge: # blank 1
+    branches: [master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: react-app # blank 2
+
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: latest # blank 3
+
+      - run: npm install # blank 4
+      - run: npm run lint
+      - run: npm run build
+      - run: npm test # blank 5
