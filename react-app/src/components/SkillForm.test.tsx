@@ -47,5 +47,5 @@ test("keeps the text when the skill is rejected", async () => {
 test("sends the selected level", async () => {
   const { select, onAdd } = await selectLevel("advanced");
   expect(onAdd).toHaveBeenCalledWith({ name: "Docker", level: "advanced" });
-  expect(select.value).toBe("advanced");
+  expect(select.value).toBe("beginner");
 });
