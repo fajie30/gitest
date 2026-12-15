@@ -32,15 +32,20 @@ export const useSkill = () => {
   );
 
   const addNewSkill = (newSkill: SkillType): boolean => {
-    if (!newSkill.name.trim() || !newSkill.level) {
+    const trimmedNewSkill = newSkill.name.trim();
+    if (!trimmedNewSkill || !newSkill.level) {
       alert("Please provide a valid skill name and level.");
+      return false;
+    }
+    if (trimmedNewSkill.length > 100) {
+      alert("Skill name must be 100 characters or less.");
       return false;
     }
     if (
       skills.some(
         (skill) =>
           skill.name.toLocaleLowerCase().trim() ===
-          newSkill.name.toLocaleLowerCase().trim(),
+          trimmedNewSkill.toLocaleLowerCase(),
       )
     ) {
       alert("Skill already exists.");
@@ -48,7 +53,7 @@ export const useSkill = () => {
     }
     alert(`Adding new skill: ${newSkill.name} - ${newSkill.level}`);
     const cleanedSkill: SkillType = {
-      name: newSkill.name.trim(),
+      name: trimmedNewSkill,
       level: newSkill.level,
     };
     setSkills([...skills, cleanedSkill]);
