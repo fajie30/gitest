@@ -4,6 +4,8 @@ import SkillComponent from "./components/Skill";
 import { useSkill } from "./hook/useSkill";
 import SkillForm from "./components/SkillForm";
 import UserList from "./components/UserList";
+import { Ask } from "./components/Ask";
+import SkillSuggest from "./components/SkillSuggest";
 
 function App() {
   const skillattributes = useSkill();
@@ -38,6 +40,11 @@ function App() {
         <br />
         <SkillForm onAdd={onAddSkill} level={skillattributes.level} />
 
+        <SkillSuggest
+          existing={skillattributes.skills}
+          onAddMany={skillattributes.addSkills}
+        />
+
         <ul>
           {skillattributes.filteredSkills.length > 0 ? (
             skillattributes.filteredSkills.map((skill) => (
@@ -54,6 +61,8 @@ function App() {
         </ul>
 
         <UserList />
+
+        <Ask />
       </main>
       <footer>Made by fj</footer>
     </>

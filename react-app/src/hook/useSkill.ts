@@ -59,6 +59,22 @@ export const useSkill = () => {
     setSkills([...skills, cleanedSkill]);
     return true;
   };
+  // Bulk add: one state update (a loop over addNewSkill would overwrite itself
+  // because each call spreads the same stale `skills`), skipping duplicates silently.
+  const addSkills = (newSkills: SkillType[]) => {
+    setSkills((prev) => {
+      const seen = new Set(prev.map((s) => s.name.toLowerCase().trim()));
+      const toAdd: SkillType[] = [];
+      for (const skill of newSkills) {
+        const name = skill.name.trim();
+        const key = name.toLowerCase();
+        if (!name || name.length > 100 || seen.has(key)) continue;
+        seen.add(key);
+        toAdd.push({ name, level: skill.level });
+      }
+      return toAdd.length ? [...prev, ...toAdd] : prev;
+    });
+  };
   const deleteSkill = (skillName: string) => {
     setSkills(skills.filter((skill) => skill.name !== skillName));
   };
@@ -71,6 +87,7 @@ export const useSkill = () => {
     setSelectedLevel,
     level,
     addNewSkill,
+    addSkills,
     deleteSkill,
   };
 };
