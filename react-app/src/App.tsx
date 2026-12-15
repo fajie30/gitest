@@ -13,47 +13,50 @@ function App() {
   };
 
   return (
-    <main>
-      <h1>Vite + React</h1>
-      <p>Hello, {skillattributes.name}!</p>
+    <>
+      <main>
+        <h1>Vite + React</h1>
+        <p>Hello, {skillattributes.name}!</p>
 
-      <div>
-        {skillattributes.level.length > 0 && (
-          <button onClick={() => skillattributes.setSelectedLevel("all")}>
-            {skillattributes.selectedLevel === "all" ? "✅" : ""} All
-          </button>
-        )}
-        {skillattributes.level.map((lvl) => (
-          <button
-            key={lvl}
-            onClick={() => skillattributes.setSelectedLevel(lvl)}
-          >
-            {lvl === skillattributes.selectedLevel ? "✅" : ""} {lvl}
-          </button>
-        ))}
-      </div>
+        <div>
+          {skillattributes.level.length > 0 && (
+            <button onClick={() => skillattributes.setSelectedLevel("all")}>
+              {skillattributes.selectedLevel === "all" ? "✅" : ""} All
+            </button>
+          )}
+          {skillattributes.level.map((lvl) => (
+            <button
+              key={lvl}
+              onClick={() => skillattributes.setSelectedLevel(lvl)}
+            >
+              {lvl === skillattributes.selectedLevel ? "✅" : ""} {lvl}
+            </button>
+          ))}
+        </div>
 
-      <br />
-      <br />
-      <SkillForm onAdd={onAddSkill} level={skillattributes.level} />
+        <br />
+        <br />
+        <SkillForm onAdd={onAddSkill} level={skillattributes.level} />
 
-      <ul>
-        {skillattributes.filteredSkills.length > 0 ? (
-          skillattributes.filteredSkills.map((skill) => (
-            <li key={skill.name}>
-              <SkillComponent
-                skill={skill}
-                onDelete={skillattributes.deleteSkill}
-              />
-            </li>
-          ))
-        ) : (
-          <li>No skills found for the selected level.</li>
-        )}
-      </ul>
+        <ul>
+          {skillattributes.filteredSkills.length > 0 ? (
+            skillattributes.filteredSkills.map((skill) => (
+              <li key={skill.name}>
+                <SkillComponent
+                  skill={skill}
+                  onDelete={skillattributes.deleteSkill}
+                />
+              </li>
+            ))
+          ) : (
+            <li>No skills found for the selected level.</li>
+          )}
+        </ul>
 
-      <UserList />
-    </main>
+        <UserList />
+      </main>
+      <footer>Made by fj</footer>
+    </>
   );
 }
 
